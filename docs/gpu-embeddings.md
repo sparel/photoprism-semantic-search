@@ -61,8 +61,11 @@ curl -s http://localhost:8082/v1/embeddings -H 'Content-Type: application/json' 
   | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["data"][0]["embedding"]))'   # 1024
 ```
 
-For a Pascal card, choose a llama.cpp image built against CUDA 12 and pin the
-tag or digest you tested (`LLAMA_CPP_IMAGE` in `.env`). Point the health check
+For a Pascal card, use a llama.cpp image built against CUDA 12. The compose
+file defaults to `ghcr.io/ggml-org/llama.cpp:server-cuda12`; avoid
+`server-cuda13`, because CUDA 13 dropped Pascal support, and prefer the
+explicit `server-cuda12` tag over the generic `server-cuda` in case that tag
+moves to CUDA 13. Pin the digest you tested via `LLAMA_CPP_IMAGE` in `.env`. Point the health check
 at the port the server actually listens on inside the container.
 
 Any other server that returns 1024-value BGE-M3 dense vectors from an

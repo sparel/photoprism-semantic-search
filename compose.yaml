@@ -75,7 +75,7 @@ services:
 
   bge-m3:
     profiles: [gpu]
-    image: ${LLAMA_CPP_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+    image: ${LLAMA_CPP_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda12}
     restart: unless-stopped
     environment:
       LLAMA_CACHE: /models
