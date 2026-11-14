@@ -1,0 +1,15 @@
+# Local configuration and credentials
+.env
+secrets/
+
+# Worker state: manifest, cached vectors, run reports, logs (contain photo UIDs and captions)
+state/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

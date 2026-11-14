@@ -1,0 +1,4 @@
+# Add with `crontab -e` for the user that can run `docker exec` on the PhotoPrism
+# container and read the photo mounts. Runs every night at 02:00 local time.
+# Use the absolute path of your checkout.
+0 2 * * * /bin/sh /opt/photoprism-semantic-search/scripts/nightly.sh

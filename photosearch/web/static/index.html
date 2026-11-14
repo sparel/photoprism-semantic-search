@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Photo search</title>
+  <link rel="icon" href="/static/unavailable.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="/">PHOTO <span>/ SEARCH</span></a><span class="private">Local library</span></header>
+    <section class="intro" aria-labelledby="heading">
+      <p class="eyebrow">A place, a detail, a feeling.</p>
+      <h1 id="heading">Find a moment.</h1>
+      <p class="lead">Describe what you remember. Search the photographs and their captions.</p>
+    </section>
+    <form id="search-form">
+      <label for="query">What are you looking for?</label>
+      <div class="search-row">
+        <input id="query" name="query" type="search" required maxlength="1000" autocomplete="off" placeholder="A waterfall surrounded by green mountains">
+        <button id="submit" type="submit">Search photos <span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Search mode</legend>
+          <label><input type="radio" name="mode" value="visual"> Visual</label>
+          <label><input type="radio" name="mode" value="caption"> Caption</label>
+          <label><input type="radio" name="mode" value="hybrid" checked> Hybrid</label>
+        </fieldset>
+        <label class="count" for="limit">Results <select id="limit" name="limit"><option>12</option><option selected>24</option><option>48</option></select></label>
+      </div>
+      <p id="mode-help" class="help">Hybrid combines visual and caption rankings.</p>
+    </form>
+    <div class="examples" aria-label="Example searches">
+      <span>Try a memory</span>
+      <button type="button" data-query="A waterfall surrounded by green mountains">Waterfalls</button>
+      <button type="button" data-query="A historic European city with ornate buildings and cobblestone streets">Historic city</button>
+      <button type="button" data-query="A quiet beach at sunset">Beach at sunset</button>
+    </div>
+    <section class="results-section" aria-label="Search results" aria-busy="false">
+      <div class="results-heading"><h2 id="results-title">Your next rediscovery</h2><p id="status" role="status" aria-live="polite">Describe a photo to begin.</p></div>
+      <p id="error" role="alert" hidden></p>
+      <p id="score-help" class="help" hidden></p>
+      <div id="results" class="grid"></div>
+      <div id="empty" class="empty"><span aria-hidden="true">[ &nbsp; ]</span><p>A few words can take you back.</p><small>Search covers the photos already in your semantic index.</small></div>
+    </section>
+    <footer><span>Photographs stay in your library.</span><span id="library-status">Read-only search</span></footer>
+    <noscript><p>Enable JavaScript to search your photo library.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photoprism-semantic-search"
+version = "0.1.0"
+description = "Local semantic search for a PhotoPrism library: SigLIP + BGE-M3 vectors in Qdrant, hybrid RRF search app"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["httpx==0.28.1"]
+
+[project.optional-dependencies]
+web = ["fastapi==0.162.0", "uvicorn==0.53.0", "pillow==13.0.0"]
+dev = ["fastapi==0.162.0", "uvicorn==0.53.0", "pillow==13.0.0", "pytest==8.3.5"]
+
+[project.scripts]
+photosearch = "photosearch.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["photosearch*"]
+
+[tool.setuptools.package-data]
+"photosearch.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

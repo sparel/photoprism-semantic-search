@@ -1,0 +1,28 @@
+# LiteLLM proxy config (excerpt). Replace the api_base hosts with your own.
+#
+# photoprism-caption: a dedicated route to a reasoning-capable vision model
+# (Ornith-1.5-35B-A3B served by vLLM in the original setup) with thinking
+# switched off for this alias only. Other clients keep the default behaviour.
+# Without it, one test caption took 691 output tokens of deliberation; with it,
+# the same request returned a clean 34-token caption.
+#
+# embeddings: optional alias in front of the BGE-M3 llama.cpp server. You can
+# also point EMBEDDINGS_URL straight at llama-server and skip this entry.
+model_list:
+  - model_name: photoprism-caption
+    litellm_params:
+      model: openai/your-served-model-name   # the name vLLM serves the model under
+      api_base: http://vllm-host:8000/v1
+      api_key: none
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: false
+
+  - model_name: embeddings
+    litellm_params:
+      model: openai/BAAI/bge-m3
+      api_base: http://embedding-host:8082/v1
+      api_key: none
+
+# Run LiteLLM with a master key and give PhotoPrism / this project a virtual key;
+# never commit either key.

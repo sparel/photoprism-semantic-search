@@ -1,0 +1,67 @@
+# PhotoPrism vision configuration: storage/config/vision.yml
+#
+# Both models go to an OpenAI-compatible endpoint (here a LiteLLM alias, see
+# litellm.yaml). PhotoPrism reads OPENAI_BASE_URL and OPENAI_API_KEY from the
+# photoprism service's environment (not the database service's).
+#
+# Run: manual  -> nothing runs automatically during indexing; the worker or you
+#                 trigger it with `photoprism vision run`.
+# Check after a restart:  photoprism vision ls
+#
+# Test on five photos before running a library. Option names and defaults can
+# change between PhotoPrism releases; compare with the docs for your version.
+Models:
+  - Type: caption
+    Model: photoprism-caption
+    Engine: openai
+    Run: manual
+    Prompt: >
+      You are an expert visual archivist describing photographs
+      for a searchable personal photo collection.
+
+      Write a detailed, factual description in 2 to 4 sentences
+      (approximately 50 to 100 words).
+
+      Identify the main subjects and describe distinctive visual
+      details such as architecture, materials, colors, objects,
+      landscape features, clothing, activities, and composition.
+
+      Transcribe clearly readable signs, inscriptions, or labels
+      when they add useful context.
+
+      Mention recognizable landmarks, architectural styles, or
+      locations only when supported by clear visual evidence.
+      Do not invent locations, dates, identities, or historical facts.
+
+      Prioritize specific information that would help someone
+      find this photograph through a semantic search.
+
+      Output only the finished description, with no introductory
+      phrases, reasoning, or commentary.
+    Options:
+      Detail: low
+      MaxOutputTokens: 1024
+      Temperature: 0.2
+
+  - Type: labels
+    Model: photoprism-caption
+    Engine: openai
+    Run: manual
+    Resolution: 1280
+    System: >
+      You are a visual tagging engine for a personal photography archive.
+      Identify distinctive, clearly visible subjects and concepts.
+      Return only structured label data matching the requested JSON schema.
+      Use short, singular English nouns as label names.
+      Do not include reasoning, explanations, or commentary.
+    Prompt: >
+      Analyze this photograph and return up to 8 label objects
+      with name, confidence (0-1), and topicality (0-1).
+      Prioritize specific objects, architecture, animals, plants,
+      landscapes, activities, and readable visual concepts.
+      Avoid generic labels such as image, photo, travel, or outdoors.
+      Do not invent places, identities, or objects.
+    Options:
+      Detail: high
+      MaxOutputTokens: 512
+      Temperature: 0.2
